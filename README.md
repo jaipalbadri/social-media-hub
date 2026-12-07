@@ -9,8 +9,10 @@ The application integrates AI-powered features for real-time content summarizati
 - **Unified Content Aggregation**: Fetches and normalizes posts from open protocols (ActivityPub, AT Protocol) and mainstream platforms via proxies.
   - Supported Platforms: Mastodon, Reddit, Bluesky, Threads, Lemmy, Pixelfed, PeerTube, HackerNews, Twitter, Facebook, Instagram.
 - **Real-Time Data**: Utilizes direct API integrations and RSS feed parsing to deliver live content.
+- **Platform-specific post composer**: Save text and images to a separate local SocialHub feed for each platform. Posts are stored in the browser and are not published to external accounts.
+- **Local bookmarks**: Save posts on this device and filter the current feed to show only saved posts.
 - **AI Integration**:
-  - **Summarization**: NLP-based extraction of key points from long-form content.
+  - **Summarization**: Condenses long posts in place, with Undo and a share-summary action. It falls back to local summarization if the backend is unavailable.
   - **Translation**: On-the-fly translation of posts into user-selected languages.
 - **Internationalization (i18n)**: Extensive support for 20+ languages, including specific support for Indian languages (Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi, Gujarati).
 - **Responsive Design**: Mobile-first UI with dark mode support, built without heavy frontend frameworks.
@@ -93,8 +95,7 @@ All platform endpoints follow the pattern `GET /api/<platform>/posts`.
 **Body:**
 ```json
 {
-  "content": "String content to summarize",
-  "targetLanguage": "en"
+  "content": "String content to summarize"
 }
 ```
 

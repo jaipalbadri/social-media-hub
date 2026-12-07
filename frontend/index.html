@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SocialHub - Unified Content Platform</title>
+    <meta name="description" content="SocialHub aggregates content from Mastodon, Reddit, HackerNews, Bluesky, Lemmy, Pixelfed, PeerTube, Threads, Twitter, Facebook and Instagram in one beautiful feed." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="dark-mode">
@@ -23,18 +27,31 @@
           <span class="logo-icon">🌐</span>
           <span class="logo-text">SocialHub</span>
         </div>
-        <div class="nav-title" id="platform-title">Mastodon</div>
+        <div class="nav-title" id="platform-title">🐘 Mastodon</div>
+        <div class="search-bar-wrapper">
+          <div class="search-bar">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search or filter..." aria-label="Search posts" />
+          </div>
+        </div>
         <div class="navbar-actions">
           <button
             class="theme-btn"
+            id="theme-toggle-btn"
             title="Toggle Theme"
             aria-label="Toggle Theme"
           >
             <span class="theme-icon-dark">🌙</span>
             <span class="theme-icon-light">☀️</span>
           </button>
-          <button class="refresh-btn" title="Refresh feed" aria-label="Refresh">
-            <span>🔄</span>
+          <button class="refresh-btn" id="refresh-btn" title="Refresh feed" aria-label="Refresh">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
           </button>
         </div>
       </div>
@@ -66,35 +83,32 @@
             <button class="nav-item" data-platform="bluesky" title="Bluesky">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path
-                  d="M12 10.5c1.651 0 3-1.349 3-3s-1.349-3-3-3-3 1.349-3 3 1.349 3 3 3zm0-5c1.104 0 2 .896 2 2s-.896 2-2 2-2-.896-2-2 .896-2 2-2zM12.001 10.59c-3.837 0-7 2.472-7 5.516v3.894c0 .414.336.75.75.75h12.5c.414 0 .75-.336.75-.75v-3.894c0-3.044-3.163-5.516-7-5.516zm-5.5 7.766v2.144h11v-2.144c0-2.505-2.686-4.516-5.5-4.516s-5.5 2.011-5.5 4.516z"
+                  d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565-.13 2.032-.241 3.128.273 4.828c1.833 5.973 5.205 12.568 6.495 13.828.52.507 1.531.482 2.768.08a15.3 15.3 0 0 1-1.296-3.356c-.466-2.19-1.425-4.817-1.425-4.817s.315.166.902.486c1.748.957 4.276 4.398 4.281 4.402.005-.004 2.533-3.445 4.281-4.402.587-.32.902-.486.902-.486s-.959 2.627-1.425 4.817a15.3 15.3 0 0 1-1.296 3.356c1.237.402 2.248.427 2.768-.08 1.29-1.26 4.662-7.855 6.495-13.828.514-1.7.403-2.796-.629-3.263-.659-.299-1.664-.621-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"
                 />
               </svg>
               <span class="nav-label">Bluesky</span>
             </button>
             <button class="nav-item" data-platform="threads" title="Threads">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12.2 0C6.5 0 2 4.2 2 9.4c0 2.4.9 4.6 2.5 6.3.3 2.3 1.5 4.3 3.3 5.6-.5-.2-.9-.5-1.2-.8-.7-.7-1.1-1.6-1.1-2.6 0-.5.1-1 .3-1.4-1.8-1.9-2.9-4.4-2.9-7.1 0-4 2.9-7.3 6.5-7.3h1c.7 0 1.3 0 2 .1 2.5.3 4.7 1.5 6.1 3.3.5.6.9 1.3 1.2 2-.5-.1-1-.1-1.5-.1-3.1 0-5.7 1.6-7.1 4-1.2-1.1-2.8-1.8-4.5-1.8-2.3 0-4.3 1.3-5.3 3.1-1.3-1.5-2.1-3.4-2.1-5.5 0-2.5 1.1-4.8 2.9-6.4C5.4 1.6 8.4 0 12.2 0zm0 0"
-                />
+              <!-- Threads "@" logo -->
+              <svg class="nav-icon" viewBox="0 0 192 192" fill="currentColor">
+                <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.248.053 14.474 2.452 18.502 7.13 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.242-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.35-22.809-.169-40.06-7.484-51.275-21.742C34.073 138.016 28.666 120.731 28.428 96c.238-24.731 5.645-42.016 16.094-55.369C55.738 26.373 72.989 19.058 95.798 18.89c22.947.169 40.56 7.484 52.387 21.744 5.742 7.07 10.066 15.976 12.94 26.57l16.055-4.199c-3.509-12.999-9.198-24.224-17.02-33.433C143.417 11.471 121.409 2.187 95.84 2H95.798C70.268 2.187 48.604 11.471 33.18 28.603 19.329 44.024 12.146 65.339 11.891 96c.255 30.661 7.438 51.976 21.289 67.397C48.604 180.529 70.268 189.813 95.798 190h.042c22.809-.17 38.86-6.12 52.004-19.254 17.122-17.109 16.617-38.39 10.97-51.449-4.085-9.537-11.99-17.265-22.277-21.31zm-30.108 37.65c-5.36 6.316-13.22 9.578-23.359 9.707-8.621.1-15.687-2.427-19.478-6.87-2.993-3.459-4.362-7.97-3.853-12.574.897-8.131 8.148-14.037 22.046-16.198 7.638-1.2 16.107-1.454 24.174-.764 1.234.104 2.435.224 3.596.357-1.016 10.086-5.003 16.872-9.126 26.342z"/>
               </svg>
               <span class="nav-label">Threads</span>
             </button>
             <button class="nav-item" data-platform="lemmy" title="Lemmy">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0m0 2.5c-5.238 0-9.5 4.262-9.5 9.5s4.262 9.5 9.5 9.5 9.5-4.262 9.5-9.5-4.262-9.5-9.5-9.5m-3 7a1.5 1.5 0 110 3 1.5 1.5 0 010-3m6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3m-3-3a1 1 0 11-2 0 1 1 0 012 0m3 0a1 1 0 11-2 0 1 1 0 012 0"
-                />
+                <path d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0m0 2.5c-5.238 0-9.5 4.262-9.5 9.5s4.262 9.5 9.5 9.5 9.5-4.262 9.5-9.5-4.262-9.5-9.5-9.5m-3 7a1.5 1.5 0 110 3 1.5 1.5 0 010-3m6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3m-3-3a1 1 0 11-2 0 1 1 0 012 0m3 0a1 1 0 11-2 0 1 1 0 012 0" />
               </svg>
               <span class="nav-label">Lemmy</span>
             </button>
           </div>
 
           <div class="nav-group">
-            <div class="nav-group-title">MEDIA & COMMUNITIES</div>
+            <div class="nav-group-title">MEDIA &amp; COMMUNITIES</div>
             <button class="nav-item" data-platform="reddit" title="Reddit">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path
-                  d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.385 4.859-7.181 4.859-3.796 0-7.182-2.165-7.182-4.859a3.5 3.5 0 0 1 .093-.654 1.757 1.757 0 0 1-1.08-1.615c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.216-.857 2.857-1.395 4.633-1.487l.856-4.561a.806.806 0 0 1 .694-.518l2.589.524c.287-.056.61.038.638.334.027.296-.181.481-.523.681l-.974.487.556 2.786c1.224.226 2.389.655 3.285 1.231.07-.461.425-.813.926-.813.608 0 1.1.492 1.1 1.1 0 .604-.492 1.1-1.1 1.1.568.744 1.074 1.58 1.42 2.496.353-.453.95-.75 1.623-.75 1.1 0 2 .9 2 2.001 0 1.1-.9 2-2 2-1.287 0-2.386-.767-2.882-1.9a6.74 6.74 0 0 1-1.02.28 6.704 6.704 0 0 1-.504 2.409l2.498.82c.44.146.64.585.493 1.025-.147.44-.586.64-1.025.493l-2.606-.847a6.994 6.994 0 0 1-8.496.001l-2.606.847c-.44.147-.878-.053-1.025-.493-.147-.44.053-.879.493-1.025l2.498-.82a6.704 6.704 0 0 1-.504-2.409 6.74 6.74 0 0 1-1.02-.28c-.496 1.133-1.595 1.9-2.882 1.9-1.1 0-2-.9-2-2 0-1.101.9-2.001 2-2.001.673 0 1.27.297 1.623.75.346-.916.852-1.752 1.42-2.496-1.1 0-2-1.1-2-2.001 0-1.1.9-2 2-2 .501 0 1.096.302 1.206.813.896-.576 2.061-1.005 3.285-1.231l.556-2.786-.974-.487c-.342-.2-.55-.385-.523-.681.027-.296.35-.39.638-.334l2.589-.524a.806.806 0 0 1 .694.518l.856 4.561c1.776.092 3.417.63 4.633 1.487-.31-.294-.745-.49-1.207-.49-.968 0-1.754.786-1.754 1.754 0 .829.635 1.516 1.46 1.726a3.026 3.026 0 0 1 .042.52c0 2.694-3.385 4.859-7.181 4.859-3.796 0-7.182-2.165-7.182-4.859 0-.178.015-.353.042-.52.825-.21 1.46-.897 1.46-1.726 0-.968-.786-1.754-1.754-1.754-.462 0-.897.196-1.207.49 1.216-.857 2.857-1.395 4.633-1.487l.856-4.561a.806.806 0 0 1 .694-.518l2.589.524c.287-.056.61.038.638.334.027.296-.181.481-.523.681l-.974.487.556 2.786c1.224.226 2.389.655 3.285 1.231.07-.461.425-.813.926-.813.608 0 1.1.492 1.1 1.1 0 .604-.492 1.1-1.1 1.1z"
+                  d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.385 4.859-7.181 4.859-3.796 0-7.182-2.165-7.182-4.859a3.5 3.5 0 0 1 .093-.654 1.757 1.757 0 0 1-1.08-1.615c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.216-.857 2.857-1.395 4.633-1.487l.856-4.561a.806.806 0 0 1 .694-.518l2.589.524c.287-.056.61.038.638.334.027.296-.181.481-.523.681l-.974.487.556 2.786c1.224.226 2.389.655 3.285 1.231.07-.461.425-.813.926-.813.608 0 1.1.492 1.1 1.1 0 .604-.492 1.1-1.1 1.1z"
                 />
               </svg>
               <span class="nav-label">Reddit</span>
@@ -109,11 +123,15 @@
             </button>
             <button class="nav-item" data-platform="peertube" title="PeerTube">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"
-                />
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
               </svg>
               <span class="nav-label">PeerTube</span>
+            </button>
+            <button class="nav-item" data-platform="youtube" title="YouTube">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span class="nav-label">YouTube</span>
             </button>
             <button
               class="nav-item"
@@ -130,12 +148,11 @@
           </div>
 
           <div class="nav-group">
-            <div class="nav-group-title">LEGACY APIS</div>
-            <button class="nav-item" data-platform="twitter" title="Twitter">
+            <div class="nav-group-title">LEGACY PLATFORMS</div>
+            <button class="nav-item" data-platform="twitter" title="Twitter / X">
+              <!-- X (formerly Twitter) logo -->
               <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M23.953 4.57a10 10 0 002.856-3.915 9.957 9.957 0 01-2.828.856 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
-                />
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
               <span class="nav-label">Twitter</span>
             </button>
@@ -206,7 +223,28 @@
 
       <!-- Main Content Area -->
       <main class="main-content">
+        <!-- Sidebar overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
         <div class="feed-container">
+          <div class="feed-toolbar">
+            <div>
+              <h1 id="feed-heading">Mastodon posts</h1>
+              <p>Posts you create here are saved separately on this device.</p>
+            </div>
+            <div class="feed-toolbar-actions">
+              <button
+                class="saved-posts-toggle"
+                id="saved-posts-toggle"
+                type="button"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">🔖</span> Show saved
+              </button>
+              <button class="create-post-btn" id="create-post-btn" type="button">
+                <span aria-hidden="true">＋</span> New post
+              </button>
+            </div>
+          </div>
           <div class="feed" id="feed">
             <!-- Posts will be loaded here -->
           </div>
@@ -214,7 +252,33 @@
       </main>
     </div>
 
+    <dialog class="post-composer" id="post-composer" aria-labelledby="composer-title">
+      <form id="post-composer-form">
+        <div class="composer-header">
+          <div>
+            <h2 id="composer-title">Create a post</h2>
+            <p id="composer-platform"></p>
+          </div>
+          <button class="composer-close" id="composer-close" type="button" aria-label="Close">×</button>
+        </div>
+        <label class="composer-label" for="composer-content">Post text</label>
+        <textarea id="composer-content" name="content" rows="6" maxlength="5000" placeholder="What would you like to share?"></textarea>
+        <label class="composer-label" for="composer-image">Upload an image (optional)</label>
+        <input id="composer-image" name="image" type="file" accept="image/*" />
+        <div class="composer-image-preview" id="composer-image-preview" hidden>
+          <img id="composer-image-preview-img" alt="Selected image preview" />
+          <button class="composer-cancel" id="composer-image-remove" type="button">Remove image</button>
+        </div>
+        <p class="composer-note">This saves to your SocialHub feed for this platform only. It does not publish to the external social network.</p>
+        <div class="composer-actions">
+          <button class="composer-cancel" id="composer-cancel" type="button">Cancel</button>
+          <button class="create-post-btn" type="submit">Save post</button>
+        </div>
+      </form>
+    </dialog>
+
     <!-- Scripts -->
+    <script src="js/text-summarizer.js"></script>
     <script src="js/api-client.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/app.js"></script>

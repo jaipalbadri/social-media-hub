@@ -284,6 +284,29 @@ class APIClient {
     }
 
     // ============================================
+    // YOUTUBE ENDPOINTS
+    // ============================================
+
+    async getYouTubeVideos(query = 'trending', limit = 20) {
+        try {
+            const response = await fetch(
+                `${this.baseURL}/api/youtube/videos?q=${encodeURIComponent(query)}&limit=${limit}&_t=${Date.now()}`
+            );
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            return result.data || [];
+            
+        } catch (error) {
+            console.warn('Error fetching YouTube videos, using fallback:', error);
+            return this.getMockData('youtube', limit);
+        }
+    }
+
+    // ============================================
     // HACKERNEWS ENDPOINTS
     // ============================================
 
@@ -310,25 +333,35 @@ class APIClient {
     // AI ENDPOINTS
     // ============================================
 
-    async summarizePost(content, targetLanguage = 'en') {
+    async summarizePost(content) {
         try {
             const response = await fetch(`${this.baseURL}/api/ai/summarize`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ content, targetLanguage })
+                body: JSON.stringify({ content })
             });
             
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.error || `HTTP error! status: ${response.status}`);
             }
             
             const result = await response.json();
-            return result.data.summary;
+            if (!result.success || typeof result.data?.summary !== 'string') {
+                throw new Error(result.error || 'Invalid summary response');
+            }
+            return { summary: result.data.summary, localFallback: false };
             
         } catch (error) {
             console.error('Error summarizing post:', error);
+            if (typeof window !== 'undefined' && typeof window.createConciseSummary === 'function') {
+                return {
+                    summary: window.createConciseSummary(content),
+                    localFallback: true
+                };
+            }
             throw error;
         }
     }
@@ -344,10 +377,14 @@ class APIClient {
             });
             
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.error || `HTTP error! status: ${response.status}`);
             }
             
             const result = await response.json();
+            if (!result.success || typeof result.data?.translated !== 'string') {
+                throw new Error(result.error || 'Invalid translation response');
+            }
             return result.data.translated;
             
         } catch (error) {
@@ -434,6 +471,13 @@ class APIClient {
                 "Linux terminal basics",
                 "Blender 3D tutorial for beginners",
                 "The history of the internet"
+            ],
+            youtube: [
+                "🔥 Must Watch: Amazing Tech Tutorial",
+                "How to Build a Full Stack App in 2025",
+                "The Future of AI and Machine Learning",
+                "Top 10 Programming Languages to Learn",
+                "Web Development Crash Course for Beginners"
             ],
             hackernews: [
                 "Show HN: I built a new search engine",
